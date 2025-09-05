@@ -1,0 +1,21 @@
+\
+{% extends "base.html" %}
+{% block content %}
+<h1>Salas</h1>
+
+<form method="post" class="row">
+  <input name="name" placeholder="Nome da nova sala" required>
+  <button class="btn" type="submit">Criar sala</button>
+</form>
+
+<ul class="room-list">
+  {% for r in rooms %}
+    <li>
+      <a class="room" href="{{ url_for('chat', room_id=r.id) }}"># {{ r.name }}</a>
+      <span class="muted">criada em {{ r.created_at.strftime("%d/%m/%Y %H:%M") }}</span>
+    </li>
+  {% else %}
+    <li class="muted">Nenhuma sala criada ainda.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

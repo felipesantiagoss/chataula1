@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sala: {{ room.name }}</h1>
+
+<!-- guarda o id da sala vindo do Flask -->
+<div id="boot" data-room-id="{{ room.id }}"></div>
+
+<div id="messages" class="messages">
+  {% for m in messages %}
+    <div class="msg">
+      <span class="who">{{ m.user.username if m.user else "?" }}</span>
+      <span class="time">{{ m.timestamp.strftime("%H:%M") }}</span>
+      <p class="content">{{ m.content }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+<form id="msgForm" class="row">
+  <input id="msgInput" placeholder="Escreva sua mensagem..." autocomplete="off" required>
+  <button class="btn" type="submit">Enviar</button>
+</form>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+<script>
+  const roomId = Number(document.getElementById("boot").dataset.roomId);
+  const socket = io();
+
+  const messagesEl = document.getElementById("messages");
+  const form = document.getElementById("msgForm");
+  const input = document.getElementById("msgInput");
+
+  function appendMessage(data) {
+    const wrap = document.createElement("div");
+    wrap.className = "msg";
+    wrap.innerHTML = `
+      <span class="who">${data.username ? data.username : ""}</span>
+      <span class="time">${data.timestamp ? data.timestamp : ""}</span>
+      <p class="content"></p>
+    `;
+    wrap.querySelector(".content").textContent = data.content || data.msg || "";
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  socket.on("connect", () => {
+    socket.emit("join", { room_id: roomId });
+  });
+
+  socket.on("message", (data) => appendMessage(data));
+  socket.on("user_event", (data) => appendMessage({ content: data.msg }));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    socket.emit("send_message", { room_id: roomId, content: text });
+    input.value = "";
+    input.focus();
+  });
+
+  window.addEventListener("beforeunload", () => {
+    socket.emit("leave", { room_id: roomId });
+  });
+</script>
+{% endblock %}

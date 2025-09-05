@@ -1,0 +1,102 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #3b82f6;
+  --accent-2: #64748b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  background: #0b1220;
+  border-bottom: 1px solid #1f2937;
+}
+
+.brand {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.topbar .container {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.user { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+.flash { margin: 12px 0; }
+.flash-item { padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
+.flash-item.success { background: #065f46; }
+.flash-item.error { background: #7f1d1d; }
+
+h1, h2 { margin: 8px 0 16px; }
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+}
+
+.auth { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+label { display: block; margin: 8px 0 4px; }
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #0b1220;
+  color: #ffffff;
+}
+
+.row { display: flex; gap: 8px; align-items: center; }
+
+.btn {
+  background: var(--accent);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-secondary { background: var(--accent-2); }
+
+.room-list { list-style: none; padding: 0; margin-top: 16px; }
+.room-list li { padding: 8px 0; display: flex; gap: 8px; align-items: center; }
+.room { text-decoration: none; color: var(--text); font-weight: 600; }
+.muted { color: var(--muted); font-size: 0.9em; }
+
+.messages {
+  background: var(--card);
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  height: 60vh;
+  overflow-y: auto;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.msg { margin-bottom: 10px; }
+.msg .who { font-weight: 700; margin-right: 6px; }
+.msg .time { color: var(--muted); font-size: 0.85em; margin-left: 6px; }
+.msg .content { margin: 4px 0 0; white-space: pre-wrap; }
